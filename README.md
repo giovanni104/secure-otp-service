@@ -1,3 +1,9 @@
+![Java](https://img.shields.io/badge/Java-25-orange)
+![Spring Boot](https://img.shields.io/badge/Spring_Boot-4.0-green)
+![Redis](https://img.shields.io/badge/Redis-TTL-red)
+![Docker](https://img.shields.io/badge/Docker-Compose-blue)
+![Security](https://img.shields.io/badge/Security-HMAC--SHA256-black)
+
 # secure-otp-service
 
 Servicio REST para generar y validar codigos OTP numericos de un solo uso usando Java 25, Spring Boot 4.x y Redis. El OTP tiene una validez configurable, por defecto 30 segundos, y se almacena como HMAC-SHA256 en Redis con expiracion automatica por TTL.
@@ -14,6 +20,13 @@ Servicio REST para generar y validar codigos OTP numericos de un solo uso usando
 - Configuracion externa mediante variables de entorno.
 - Docker Compose con API y Redis listos para ejecutar.
 - Documentacion tecnica para soporte, QA, DevOps, seguridad y desarrollo.
+
+## Casos de uso
+
+- Validación de inicio de sesión
+- Confirmación de operaciones sensibles
+- Autorización de pagos o transferencias
+- Verificación de correo o número celular
 
 ## Stack Tecnologico
 
