@@ -1,0 +1,35 @@
+name: secure-otp-service
+
+services:
+  redis:
+    image: redis:7.4-alpine
+    container_name: secure-otp-redis
+    command: ["redis-server", "--appendonly", "yes"]
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: secure-otp-api
+    depends_on:
+      redis:
+        condition: service_healthy
+    environment:
+      SERVER_PORT: 8080
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PORT: 6379
+      OTP_HMAC_SECRET: "change-this-secret-in-production"
+    ports:
+      - "8080:8080"
+
+volumes:
+  redis-data:

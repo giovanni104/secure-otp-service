@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: secure-otp-service
+  data:
+    redis:
+      host: ${SPRING_DATA_REDIS_HOST:localhost}
+      port: ${SPRING_DATA_REDIS_PORT:6379}
+      password: ${SPRING_DATA_REDIS_PASSWORD:}
+      timeout: 2s
+
+server:
+  port: ${SERVER_PORT:8080}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+otp:
+  length: ${OTP_LENGTH:6}
+  ttl: ${OTP_TTL:30s}
+  used-marker-ttl: ${OTP_USED_MARKER_TTL:5m}
+  hmac-secret: ${OTP_HMAC_SECRET:local-dev-secret-change-me}
+  expose-code-in-response: ${OTP_EXPOSE_CODE_IN_RESPONSE:true}
